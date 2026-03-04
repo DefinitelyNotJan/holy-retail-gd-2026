@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Sr. Graphic Designer Retail · HOLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --lime:       #C2FF00;
+    --lime-dim:   rgba(194,255,0,0.12);
+    --black:      #090909;
+    --surface:    #111111;
+    --surface2:   #181818;
+    --border:     rgba(255,255,255,0.07);
+    --white:      #FFFFFF;
+    --text-dim:   rgba(255,255,255,0.5);
+    --text-muted: rgba(255,255,255,0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: auto; }
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ═══════════════ CURSOR ═══════════════ */
+.cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: width .3s cubic-bezier(.16,1,.3,1), height .3s cubic-bezier(.16,1,.3,1);
+    box-shadow: 0 0 12px rgba(194,255,0,.6);
+}
+.cursor.expand { width: 50px; height: 50px; background: rgba(194,255,0,.08); box-shadow: none; }
+.cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(194,255,0,.3);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+/* ═══════════════ TOP BAR ═══════════════ */
+.top-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 52px;
+    background: rgba(9,9,9,.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+.holy-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--white);
+}
+.holy-logo span { color: var(--lime); }
+.top-bar-role {
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: .38em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ═══════════════ HERO ═══════════════ */
+.hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+}
+.hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 130px 64px 88px;
+    border-right: 1px solid var(--border);
+}
+.hero-eyebrow {
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: .44em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp .6s .2s ease forwards;
+}
+.hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px, 7vw, 92px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: .92;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp .8s .4s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-name .lime { color: var(--lime); }
+.hero-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.85;
+    max-width: 400px;
+    margin-bottom: 52px;
+    opacity: 0;
+    animation: fadeUp .7s .6s ease forwards;
+}
+.hero-stats {
+    display: flex;
+    gap: 44px;
+    opacity: 0;
+    animation: fadeUp .7s .8s ease forwards;
+}
+.hero-stat .val {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    color: var(--lime);
+    line-height: 1;
+}
+.hero-stat .lab {
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+.hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 130px 64px 88px;
+}
+.hero-callout {
+    opacity: 0;
+    animation: fadeUp .7s 1s ease forwards;
+}
+.hero-callout-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .44em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 28px;
+}
+.hero-callout h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3.8vw, 50px);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 24px;
+}
+.hero-callout p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.88;
+    max-width: 380px;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════ TAGS STRIP ═══════════════ */
+.tags-strip {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+}
+.tags-strip::-webkit-scrollbar { display: none; }
+.tag-item {
+    flex-shrink: 0;
+    padding: 15px 30px;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .36em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    transition: color .3s, background .3s;
+}
+.tag-item:hover { color: var(--lime); background: var(--lime-dim); }
+.tag-item.hi { color: var(--lime); }
+
+/* ═══════════════ SECTION HEADERS ═══════════════ */
+.s-label {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .44em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 16px;
+}
+.s-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 62px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: .95;
+    color: var(--white);
+}
+
+/* ═══════════════ EXPERIENCE ═══════════════ */
+.experience {
+    padding: 112px 0;
+    border-bottom: 1px solid var(--border);
+}
+.experience-header {
+    padding: 0 64px;
+    margin-bottom: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+}
+.exp-card {
+    padding: 52px 48px;
+    border-right: 1px solid var(--border);
+    transition: background .3s;
+}
+.exp-card:last-child { border-right: none; }
+.exp-card:hover { background: var(--surface); }
+.exp-num {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .4em;
+    color: var(--lime);
+    margin-bottom: 28px;
+}
+.exp-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+.exp-company {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 8px;
+}
+.exp-period {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+.exp-desc {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.9;
+}
+.exp-desc strong { color: var(--white); font-weight: 500; }
+.exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+.exp-tag {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 100px;
+}
+
+/* ═══════════════ CRAFT ═══════════════ */
+.craft {
+    padding: 112px 64px;
+    border-bottom: 1px solid var(--border);
+}
+.craft-inner { max-width: 1200px; margin: 0 auto; }
+.craft-header { margin-bottom: 72px; }
+.craft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+}
+.craft-item {
+    background: var(--black);
+    padding: 48px 40px;
+    transition: background .4s;
+}
+.craft-item:hover { background: var(--surface); }
+.craft-num {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .4em;
+    color: var(--lime);
+    margin-bottom: 20px;
+}
+.craft-item h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 12px;
+    color: var(--white);
+}
+.craft-item p {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-dim);
+}
+
+/* ═══════════════ TOOLS ═══════════════ */
+.tools {
+    padding: 112px 64px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+.tools-inner { max-width: 1200px; margin: 0 auto; }
+.tools-header { margin-bottom: 64px; }
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.05);
+}
+.tool-item {
+    background: var(--surface);
+    padding: 36px 32px;
+    transition: background .3s;
+}
+.tool-item:hover { background: var(--surface2); }
+.tool-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+.tool-cat {
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* ═══════════════ WHY ═══════════════ */
+.why {
+    padding: 112px 64px;
+    border-bottom: 1px solid var(--border);
+}
+.why-inner { max-width: 1200px; margin: 0 auto; }
+.why-header { margin-bottom: 72px; }
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 1px;
+}
+.why-item {
+    background: var(--black);
+    padding: 52px 44px;
+    transition: background .4s;
+}
+.why-item:hover { background: var(--surface); }
+.why-item.wide {
+    grid-column: span 3;
+    background: var(--lime);
+    padding: 72px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    transition: filter .3s;
+}
+.why-item.wide:hover { background: var(--lime); filter: brightness(1.06); }
+.w-num {
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: .4em;
+    color: var(--lime);
+    margin-bottom: 18px;
+}
+.why-item h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 14px;
+    color: var(--white);
+}
+.why-item p {
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--text-dim);
+}
+.why-item.wide h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(26px, 3.2vw, 46px);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.05;
+    color: var(--black);
+    margin-bottom: 0;
+}
+.why-item.wide p {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0,0,0,0.55);
+    max-width: 360px;
+    line-height: 1.75;
+}
+.wide-arrow {
+    font-size: 44px;
+    color: var(--black);
+    opacity: .25;
+    flex-shrink: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 300;
+}
+
+/* ═══════════════ CTA ═══════════════ */
+.cta {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 64px;
+    border-bottom: 1px solid var(--border);
+}
+.cta-label {
+    font-size: 9.5px;
+    font-weight: 400;
+    letter-spacing: .44em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 44px;
+}
+.cta-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px, 9vw, 112px);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: .9;
+    margin-bottom: 32px;
+}
+.cta-title .lime { color: var(--lime); }
+.cta-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-dim);
+    line-height: 1.9;
+    max-width: 420px;
+    margin-bottom: 52px;
+}
+.cta-btn {
+    display: inline-block;
+    padding: 18px 60px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--lime);
+    text-decoration: none;
+    transition: transform .3s, box-shadow .3s;
+    border-radius: 2px;
+}
+.cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 48px rgba(194,255,0,.25);
+}
+.cta-contacts {
+    margin-top: 44px;
+    display: flex;
+    gap: 44px;
+    align-items: center;
+}
+.cta-contacts a {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: .04em;
+    transition: color .3s;
+}
+.cta-contacts a:hover { color: var(--lime); }
+.cta-divider { width: 1px; height: 16px; background: var(--border); }
+
+/* ═══════════════ FOOTER ═══════════════ */
+.footer {
+    padding: 22px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: .12em;
+}
+
+/* ═══════════════ SCROLL REVEAL ═══════════════ */
+.sr {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+}
+.sr.vis { opacity: 1; transform: translateY(0); }
+.sr-delay-1 { transition-delay: .1s; }
+.sr-delay-2 { transition-delay: .2s; }
+
+/* ═══════════════ MOBILE ═══════════════ */
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 120px 28px 52px; border-right: none; border-bottom: 1px solid var(--border); }
+    .hero-right { padding: 52px 28px 72px; }
+    .hero-stats { gap: 28px; }
+    .top-bar { padding: 18px 28px; }
+    .tags-strip { display: none; }
+    .experience-header { padding: 0 28px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-card { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 28px; }
+    .craft, .why { padding: 88px 28px; }
+    .tools { padding: 88px 28px; }
+    .craft-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-item.wide { grid-column: span 1; padding: 44px 28px; flex-direction: column; align-items: flex-start; }
+    .wide-arrow { display: none; }
+    .cta { padding: 80px 28px; }
+    .cta-contacts { flex-direction: column; gap: 16px; }
+    .cta-divider { display: none; }
+    .footer { padding: 22px 28px; flex-direction: column; gap: 8px; text-align: center; }
+    .cursor, .cursor-ring { display: none; }
+    body { cursor: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ═══════════════ TOP BAR ═══════════════ -->
+<div class="top-bar">
+    <div class="holy-logo">HOLY<span>.</span></div>
+    <span class="top-bar-role">Sr. Graphic Designer · Retail · 2026</span>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+    <div class="hero-left">
+        <div class="hero-eyebrow">Application · Berlin · 2026</div>
+        <h1 class="hero-name">Jan<br><span class="lime">Lönnqvist</span></h1>
+        <p class="hero-desc">Print production and retail design specialist. 12 years building materials that work in the real world — floor displays, shelf fixtures, POS, and packaging at premium scale across 40+ markets.</p>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="val">12</div>
+                <div class="lab">Years</div>
+            </div>
+            <div class="hero-stat">
+                <div class="val">40+</div>
+                <div class="lab">Markets</div>
+            </div>
+            <div class="hero-stat">
+                <div class="val">5+</div>
+                <div class="lab">Brands</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="hero-callout">
+            <div class="hero-callout-label">What I bring</div>
+            <h2>Retail design<br>that actually sells.</h2>
+            <p>From concept to production-ready file. I understand retail environments, print specs, and the difference between something that looks right on screen and something that works in store.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TAGS STRIP ═══════════════ -->
+<div class="tags-strip">
+    <div class="tag-item hi">POS Design</div>
+    <div class="tag-item">Floor Displays</div>
+    <div class="tag-item">Shelf Banners</div>
+    <div class="tag-item hi">Retail Packaging</div>
+    <div class="tag-item">Print Production</div>
+    <div class="tag-item hi">DTP / Prepress</div>
+    <div class="tag-item">Sales Presentations</div>
+    <div class="tag-item">Adobe InDesign</div>
+    <div class="tag-item hi">Multi-Market</div>
+    <div class="tag-item">Print-Ready Files</div>
+    <div class="tag-item">Brand Systems</div>
+    <div class="tag-item hi">FMCG</div>
+    <div class="tag-item">Wobblers</div>
+    <div class="tag-item hi">POS Design</div>
+    <div class="tag-item">Floor Displays</div>
+    <div class="tag-item">Shelf Banners</div>
+    <div class="tag-item hi">Retail Packaging</div>
+    <div class="tag-item">Print Production</div>
+</div>
+
+<!-- ═══════════════ EXPERIENCE ═══════════════ -->
+<section class="experience">
+    <div class="experience-header">
+        <div>
+            <div class="s-label sr">Experience</div>
+            <div class="s-title sr sr-delay-1">Retail design,<br>at scale.</div>
+        </div>
+    </div>
+    <div class="exp-grid">
+
+        <!-- Rituals -->
+        <div class="exp-card sr">
+            <div class="exp-num">01</div>
+            <div class="exp-role">Visual Specialist</div>
+            <div class="exp-company">Rituals Cosmetics · Amsterdam</div>
+            <div class="exp-period">Sep 2022 — Feb 2024</div>
+            <p class="exp-desc">DTP and graphic design for one of Europe's fastest-growing luxury cosmetics brands. <strong>In-store POS, floor displays, shelf fixtures, packaging, and seasonal retail campaigns across 40+ global markets.</strong> Art directed the Hammam campaign — highest-selling in product history. Exactly the work this role describes.</p>
+            <div class="exp-tags">
+                <span class="exp-tag">POS</span>
+                <span class="exp-tag">In-Store</span>
+                <span class="exp-tag">Packaging</span>
+                <span class="exp-tag">40+ Markets</span>
+            </div>
+        </div>
+
+        <!-- GLS Group -->
+        <div class="exp-card sr sr-delay-1">
+            <div class="exp-num">02</div>
+            <div class="exp-role">Group Graphic Designer</div>
+            <div class="exp-company">GLS Group</div>
+            <div class="exp-period">2024 — Present</div>
+            <p class="exp-desc">Group-level visual design across 40+ countries. <strong>Brand systems, print campaigns, exhibition materials — all production-ready, all on spec.</strong> Own the full design pipeline from brief to final print file. Building consistency across retail touchpoints at global scale is the daily mode of operation.</p>
+            <div class="exp-tags">
+                <span class="exp-tag">Brand Systems</span>
+                <span class="exp-tag">Print</span>
+                <span class="exp-tag">Exhibition</span>
+                <span class="exp-tag">Global</span>
+            </div>
+        </div>
+
+        <!-- HelloFresh -->
+        <div class="exp-card sr sr-delay-2">
+            <div class="exp-num">03</div>
+            <div class="exp-role">Creative / DTP Lead</div>
+            <div class="exp-company">HelloFresh · Amsterdam</div>
+            <div class="exp-period">Apr 2022 — Sep 2022</div>
+            <p class="exp-desc"><strong>High-volume DTP and print production across Benelux and France.</strong> Built templates and production pipelines that delivered error-free at volume. Led the production function — briefing, quality checking, and final file delivery. Speed and accuracy at FMCG scale.</p>
+            <div class="exp-tags">
+                <span class="exp-tag">DTP</span>
+                <span class="exp-tag">Print Production</span>
+                <span class="exp-tag">Templates</span>
+                <span class="exp-tag">Team Lead</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════ CRAFT ═══════════════ -->
+<section class="craft">
+    <div class="craft-inner">
+        <div class="craft-header">
+            <div class="s-label sr">Craft</div>
+            <div class="s-title sr sr-delay-1">Retail is a craft.<br>I know it cold.</div>
+        </div>
+        <div class="craft-grid">
+            <div class="craft-item sr">
+                <div class="craft-num">01</div>
+                <h3>Point-of-Sale</h3>
+                <p>Floor displays, shelf banners, wobblers, header boards, dump bins, and in-store fixtures. I design for attention at shelf level — where a product either gets picked up or walked past.</p>
+            </div>
+            <div class="craft-item sr sr-delay-1">
+                <div class="craft-num">02</div>
+                <h3>Retail Packaging</h3>
+                <p>Packaging design from concept to print-ready dieline. I translate 2D into 3D space and understand how design reads in physical product form — on shelf, in hand, under retail lighting.</p>
+            </div>
+            <div class="craft-item sr sr-delay-2">
+                <div class="craft-num">03</div>
+                <h3>Print-Ready Files</h3>
+                <p>Production files with correct bleed, colour profiles, print marks, and linked assets. Six years in prepress means I know exactly what a printer needs — and deliver it first time, every time.</p>
+            </div>
+            <div class="craft-item sr">
+                <div class="craft-num">04</div>
+                <h3>Multi-Market Scale</h3>
+                <p>Localising retail materials across 40+ markets is system design, not adaptation. I've built the templates, defined the rules, and managed the output that makes brand consistency possible at scale.</p>
+            </div>
+            <div class="craft-item sr sr-delay-1">
+                <div class="craft-num">05</div>
+                <h3>Sales Presentations</h3>
+                <p>Retail sell-in and trade decks built to close. I design presentations that help buyers understand the product, the opportunity, and the in-store vision — quickly and clearly.</p>
+            </div>
+            <div class="craft-item sr sr-delay-2">
+                <div class="craft-num">06</div>
+                <h3>FMCG Context</h3>
+                <p>FMCG retail design demands speed and accuracy simultaneously. At Rituals and HelloFresh I worked at the pace the industry demands — without ever compromising the standard.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ TOOLS ═══════════════ -->
+<section class="tools">
+    <div class="tools-inner">
+        <div class="tools-header">
+            <div class="s-label sr">Atelier</div>
+            <div class="s-title sr sr-delay-1">Tools.</div>
+        </div>
+        <div class="tools-grid">
+            <div class="tool-item sr">
+                <div class="tool-name">InDesign</div>
+                <div class="tool-cat">Layout · DTP · Print</div>
+            </div>
+            <div class="tool-item sr sr-delay-1">
+                <div class="tool-name">Illustrator</div>
+                <div class="tool-cat">Vector · Packaging · Dielines</div>
+            </div>
+            <div class="tool-item sr sr-delay-2">
+                <div class="tool-name">Photoshop</div>
+                <div class="tool-cat">Image · Retouching · Compositing</div>
+            </div>
+            <div class="tool-item sr">
+                <div class="tool-name">Figma</div>
+                <div class="tool-cat">Digital · UI · Presentation</div>
+            </div>
+            <div class="tool-item sr sr-delay-1">
+                <div class="tool-name">After Effects</div>
+                <div class="tool-cat">Motion · Animation · Video</div>
+            </div>
+            <div class="tool-item sr sr-delay-2">
+                <div class="tool-name">Premiere Pro</div>
+                <div class="tool-cat">Video · Editing</div>
+            </div>
+            <div class="tool-item sr">
+                <div class="tool-name">Midjourney</div>
+                <div class="tool-cat">AI · Concept · Visualisation</div>
+            </div>
+            <div class="tool-item sr sr-delay-1">
+                <div class="tool-name">HTML / CSS</div>
+                <div class="tool-cat">Front-End · Web · Prototyping</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ WHY HOLY ═══════════════ -->
+<section class="why">
+    <div class="why-inner">
+        <div class="why-header">
+            <div class="s-label sr">Conviction</div>
+            <div class="s-title sr sr-delay-1">Why HOLY.</div>
+        </div>
+        <div class="why-grid">
+            <div class="why-item sr">
+                <div class="w-num">01</div>
+                <h3>Retail is my native language</h3>
+                <p>POS, in-store fixtures, packaging, shelf — this is the work I've been doing at Rituals, GLS, and HelloFresh. Not adjacent to the role. Exactly the role.</p>
+            </div>
+            <div class="why-item sr sr-delay-1">
+                <div class="w-num">02</div>
+                <h3>5+ years at FMCG speed</h3>
+                <p>FMCG design doesn't wait. I've produced hundreds of retail assets across tight deadlines without losing quality. That's not a skill — it's a work habit.</p>
+            </div>
+            <div class="why-item sr sr-delay-2">
+                <div class="w-num">03</div>
+                <h3>Production-first mindset</h3>
+                <p>I design with the print spec in mind from version one. No last-minute prepress surprises. Files that go to the printer correctly — every time.</p>
+            </div>
+            <div class="why-item wide sr">
+                <h3>HOLY is building something.<br>I want to build it with you.</h3>
+                <p>A fast-growing challenger brand entering retail needs a designer who can move fast, design clean, and produce correctly. That's exactly what I do.</p>
+                <div class="wide-arrow">→</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section class="cta">
+    <div class="cta-label sr">Let's talk</div>
+    <div class="cta-title sr">
+        Make it<br><span class="lime">happen.</span>
+    </div>
+    <p class="cta-sub sr">12 years of retail design, print production, and brand-level quality — available for Berlin. Ready when you are.</p>
+    <a href="mailto:jan.lonnqvist@windowslive.com" class="cta-btn sr">Get in Touch</a>
+    <div class="cta-contacts sr">
+        <a href="mailto:jan.lonnqvist@windowslive.com">jan.lonnqvist@windowslive.com</a>
+        <div class="cta-divider"></div>
+        <a href="tel:+31619584748">+31 619 584 748</a>
+        <div class="cta-divider"></div>
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank">Portfolio</a>
+    </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+    <span>Jan Lönnqvist · 2026</span>
+    <span>Amsterdam → Berlin · Ready to relocate</span>
+    <span>jan.lonnqvist@windowslive.com · +31 619 584 748</span>
+</footer>
+
+<script>
+// ── Protection ──────────────────────────────────────────────────────────────
+(function () {
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', e => {
+        if (e.key === 'F12' ||
+            (e.ctrlKey  && e.shiftKey && ['I','J','C','K','U'].includes(e.key.toUpperCase())) ||
+            (e.metaKey  && e.altKey   && ['I','J','C','K','U'].includes(e.key.toUpperCase())) ||
+            (e.ctrlKey  && e.key.toUpperCase() === 'U')) {
+            e.preventDefault(); return false;
+        }
+    });
+    document.addEventListener('selectstart', e => e.preventDefault());
+    document.addEventListener('dragstart',   e => e.preventDefault());
+    const check = () => {
+        if (window.outerWidth  - window.innerWidth  > 160 ||
+            window.outerHeight - window.innerHeight > 160) {
+            document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#090909;color:#C2FF00;font-family:sans-serif;font-size:20px;letter-spacing:.1em">ACCESS DENIED</div>';
+        }
+    };
+    setInterval(check, 500);
+    console.clear();
+    console.log('%cHOLY.', 'color:#C2FF00;font-size:40px;font-weight:700;font-family:monospace');
+    console.log('%cThis is a protected application page.', 'font-size:14px;color:#fff');
+})();
+
+// ── Cursor ───────────────────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let cx = 0, cy = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+    cx = e.clientX; cy = e.clientY;
+    cursor.style.left = cx + 'px';
+    cursor.style.top  = cy + 'px';
+});
+
+(function tickRing() {
+    rx += (cx - rx) * 0.1;
+    ry += (cy - ry) * 0.1;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(tickRing);
+})();
+
+document.querySelectorAll('a,.exp-card,.craft-item,.why-item,.tool-item,.cta-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('expand'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('expand'));
+});
+
+// ── Scroll reveal ─────────────────────────────────────────────────────────────
+const srObs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('vis'), i * 55);
+            srObs.unobserve(e.target);
+        }
+    });
+}, { threshold: 0.06, rootMargin: '0px 0px -28px 0px' });
+
+document.querySelectorAll('.sr').forEach(el => srObs.observe(el));
+</script>
+
+</body>
+</html>
